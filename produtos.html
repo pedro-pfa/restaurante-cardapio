@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d4af37">
+  <meta name="description" content="Entradas, pratos principais, sobremesas e bebidas do Sabor Dourado.">
+  <title>Cardápio | Sabor Dourado</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-pagina="produtos">
+
+  <header id="cabecalho" class="cabecalho"></header>
+
+  <main class="seccao">
+    <div class="contentor">
+      <div class="titulo-seccao">
+        <h1>O nosso cardápio</h1>
+        <p>Toca num prato para ver os detalhes.</p>
+      </div>
+
+      <!-- Botões de filtro (criados pelo JavaScript) -->
+      <div id="filtros" class="filtros" role="group" aria-label="Filtrar por categoria"></div>
+      <p id="contagem" class="contagem" aria-live="polite"></p>
+
+      <!-- Lista de pratos (criada pelo JavaScript) -->
+      <div id="grelha-menu" class="grelha"></div>
+
+      <noscript><p class="vazio">Ativa o JavaScript para veres o cardápio.</p></noscript>
+    </div>
+  </main>
+
+  <footer id="rodape" class="rodape"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

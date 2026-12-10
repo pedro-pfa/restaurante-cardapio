@@ -1,0 +1,515 @@
+/* =============================================================
+   FOLHA DE ESTILOS – mobile-first
+   Os estilos base são para telemóvel; no fim há os ajustes
+   para tablet (700px) e computador (1000px).
+   -------------------------------------------------------------
+   1. Variáveis (cores e fontes)   6. Cartões e filtros
+   2. Base                         7. Detalhe do prato
+   3. Cabeçalho e menu             8. Sobre e Contacto
+   4. Botões                       9. Rodapé e botão flutuante
+   5. Capa e secções              10. Ecrãs maiores
+   ============================================================= */
+
+/* ---------- 1. Variáveis ---------- */
+:root {
+  --aliceblue: #f0f8ff;       /* fundo principal */
+  --branco: #ffffff;
+  --dourado: #d4af37;         /* botões, ícones, destaques */
+  --dourado-claro: #e6c75a;   /* efeito ao passar o rato */
+  --dourado-escuro: #7a5c0c;  /* texto dourado legível em fundo claro */
+  --tinta: #1d2536;           /* texto principal */
+  --suave: #55607a;           /* texto secundário */
+  --linha: #d9e6f2;
+
+  --fonte-titulo: "Playfair Display", Georgia, serif;
+  --fonte-texto: "Lato", system-ui, -apple-system, sans-serif;
+
+  --raio: 16px;
+  --sombra: 0 8px 24px rgba(29, 37, 54, 0.09);
+}
+
+/* ---------- 2. Base ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--aliceblue);
+  color: var(--tinta);
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+img { display: block; max-width: 100%; }
+a { color: var(--dourado-escuro); }
+ul { list-style: none; }
+
+h1, h2, h3 { font-family: var(--fonte-titulo); line-height: 1.2; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.25rem; }
+
+.contentor {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--dourado-escuro);
+  outline-offset: 3px;
+}
+
+/* ---------- 3. Cabeçalho e menu ---------- */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  min-height: 66px;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 2px solid var(--dourado);
+}
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--tinta);
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logo-simbolo {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--dourado);
+  border-radius: 50%;
+  color: var(--dourado-escuro);
+}
+
+.botao-menu {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.botao-menu span {
+  width: 24px;
+  height: 2px;
+  background: var(--dourado-escuro);
+}
+
+.navegacao { display: none; width: 100%; }
+.navegacao.aberta { display: block; }
+
+.navegacao a {
+  display: block;
+  padding: 13px 4px;
+  border-top: 1px solid var(--linha);
+  color: var(--tinta);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navegacao a[aria-current="page"] { color: var(--dourado-escuro); }
+
+/* ---------- 4. Botões ---------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 11px 24px;
+  border: 2px solid var(--dourado);
+  border-radius: 999px;
+  font-family: var(--fonte-texto);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.botao-dourado { background: var(--dourado); color: var(--tinta); }
+.botao-dourado:hover { background: var(--dourado-claro); transform: translateY(-2px); }
+
+.botao-contorno { background: transparent; color: var(--branco); }
+.botao-contorno:hover { background: rgba(212, 175, 55, 0.25); }
+
+.botao-largo { width: 100%; }
+
+/* ---------- 5. Capa e secções ---------- */
+.capa {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 78vh;
+  text-align: center;
+  color: var(--branco);
+  background: var(--tinta);
+  overflow: hidden;
+}
+
+.capa > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Véu escuro para o texto ficar legível sobre a fotografia */
+.capa::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(15, 20, 32, 0.55), rgba(15, 20, 32, 0.78));
+}
+
+.capa-texto { position: relative; z-index: 1; padding-top: 40px; padding-bottom: 40px; }
+.capa h1 { font-size: 2.6rem; margin-bottom: 14px; }
+.capa p { max-width: 520px; margin: 0 auto 26px; font-size: 1.1rem; }
+
+.sobrelinha {
+  color: var(--dourado-claro);
+  font-weight: 700;
+}
+
+.capa-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.seccao { padding: 48px 0; }
+.seccao-branca { background: var(--branco); }
+
+.titulo-seccao { text-align: center; margin-bottom: 30px; }
+.titulo-seccao p { color: var(--suave); margin-top: 6px; }
+
+/* Pequeno traço dourado debaixo dos títulos */
+.titulo-seccao h1::after,
+.titulo-seccao h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin: 12px auto 0;
+  background: var(--dourado);
+}
+
+.centro { text-align: center; margin-top: 30px; }
+
+.categorias {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.categoria {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  padding: 20px 10px;
+  background: var(--aliceblue);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  color: var(--tinta);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.categoria:hover { border-color: var(--dourado); }
+.categoria svg, .icone { color: var(--dourado); }
+
+/* ---------- 6. Cartões e filtros ---------- */
+.grelha {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  background: var(--branco);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+
+.cartao-imagem { aspect-ratio: 4 / 3; background: var(--linha); }
+.cartao-imagem img { width: 100%; height: 100%; object-fit: cover; }
+
+.cartao-corpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 18px;
+}
+
+.cartao-corpo h3 a { color: var(--tinta); text-decoration: none; }
+.cartao-corpo > p { flex: 1; color: var(--suave); }
+
+.etiqueta {
+  display: inline-block;
+  padding: 2px 12px;
+  border: 1px solid var(--dourado);
+  border-radius: 999px;
+  color: var(--dourado-escuro);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.cartao-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.preco { color: var(--dourado-escuro); font-size: 1.3rem; font-weight: 900; }
+.ver-mais { font-weight: 700; font-size: 0.92rem; padding: 8px 0; }
+
+/* Filtros: no telemóvel deslizam para o lado */
+.filtros {
+  display: flex;
+  gap: 10px;
+  padding: 4px 4px 12px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.filtro {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 8px 18px;
+  background: var(--branco);
+  border: 2px solid var(--dourado);
+  border-radius: 999px;
+  color: var(--tinta);
+  font: 700 0.95rem var(--fonte-texto);
+  cursor: pointer;
+}
+
+.filtro[aria-pressed="true"] { background: var(--dourado); }
+
+.contagem { margin: 8px 0 18px; color: var(--suave); text-align: center; }
+
+/* ---------- 7. Detalhe do prato ---------- */
+.voltar {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 6px 0;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.detalhe-grelha { display: grid; gap: 26px; }
+
+.detalhe-imagem {
+  aspect-ratio: 4 / 3;
+  align-self: start;
+  background: var(--linha);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+
+.detalhe-imagem img { width: 100%; height: 100%; object-fit: cover; }
+
+.detalhe-grelha h1 { margin: 12px 0 6px; }
+.preco-grande { font-size: 1.8rem; margin-bottom: 14px; }
+.subtitulo { font-size: 1.25rem; margin: 24px 0 12px; }
+
+.ingredientes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ingredientes li {
+  padding: 6px 14px;
+  background: var(--branco);
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  font-size: 0.92rem;
+}
+
+.tempo { margin: 18px 0 22px; color: var(--suave); }
+
+.vazio { padding: 50px 0; text-align: center; }
+.vazio p { margin: 12px 0 24px; }
+
+/* ---------- 8. Sobre e Contacto ---------- */
+.duas-colunas { display: grid; gap: 26px; align-items: start; }
+.duas-colunas p + p { margin-top: 14px; }
+.duas-colunas h2 { margin-bottom: 14px; }
+
+.foto-sobre {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.valores { display: grid; gap: 16px; }
+
+.valor {
+  padding: 24px;
+  background: var(--aliceblue);
+  border-top: 4px solid var(--dourado);
+  border-radius: var(--raio);
+  text-align: center;
+}
+
+.valor h3 { margin-bottom: 8px; }
+
+.caixa {
+  padding: 22px;
+  background: var(--branco);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.info li {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.info svg { flex-shrink: 0; margin-top: 4px; color: var(--dourado); }
+.info strong { display: block; }
+.info a, .info span { overflow-wrap: anywhere; }
+.caixa .botao { margin-top: 20px; }
+
+.horarios { width: 100%; border-collapse: collapse; }
+
+.horarios th, .horarios td {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--linha);
+  text-align: left;
+  font-weight: 400;
+}
+
+.horarios td { text-align: right; white-space: nowrap; }
+.horarios .hoje th, .horarios .hoje td { background: #fbf3d9; font-weight: 700; }
+
+.mapa {
+  width: 100%;
+  height: 340px;
+  border: 2px solid var(--dourado);
+  border-radius: var(--raio);
+}
+
+/* ---------- 9. Rodapé e botão flutuante ---------- */
+.rodape {
+  padding: 38px 0 96px; /* espaço para o botão flutuante */
+  background: var(--tinta);
+  color: #d7dfec;
+  text-align: center;
+}
+
+.rodape-nome {
+  margin-bottom: 8px;
+  color: var(--dourado-claro);
+  font-family: var(--fonte-titulo);
+  font-size: 1.4rem;
+}
+
+.rodape-direitos { margin-top: 18px; font-size: 0.85rem; color: #a9b4c8; }
+
+.whatsapp-flutuante {
+  position: fixed;
+  right: 18px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 2px solid var(--branco);
+  border-radius: 50%;
+  background: var(--dourado);
+  color: var(--tinta);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s;
+}
+
+.whatsapp-flutuante svg { width: 30px; height: 30px; }
+.whatsapp-flutuante:hover { transform: scale(1.08); }
+
+/* ---------- 10. Ecrãs maiores ---------- */
+
+/* Tablet */
+@media (min-width: 700px) {
+  h1 { font-size: 2.5rem; }
+  .capa h1 { font-size: 3.8rem; }
+
+  .botao-menu { display: none; }
+  .navegacao, .navegacao.aberta { display: block; width: auto; }
+  .navegacao ul { display: flex; gap: 28px; }
+  .navegacao a { padding: 8px 0; border-top: 0; border-bottom: 2px solid transparent; }
+  .navegacao a:hover,
+  .navegacao a[aria-current="page"] { border-bottom-color: var(--dourado); }
+
+  .categorias { grid-template-columns: repeat(4, 1fr); }
+  .grelha { grid-template-columns: repeat(2, 1fr); }
+  .filtros { justify-content: center; flex-wrap: wrap; }
+  .detalhe-grelha, .duas-colunas { grid-template-columns: 1fr 1fr; gap: 36px; }
+  .valores { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Computador */
+@media (min-width: 1000px) {
+  .grelha { grid-template-columns: repeat(3, 1fr); }
+  .grelha-quatro { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Para quem desativou animações no telemóvel/computador */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* Botão dentro dos cartões: sempre numa só linha */
+.cartao .botao {
+  gap: 6px;
+  padding-inline: 8px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+@media (min-width: 1000px) {
+  .grelha-quatro .cartao-corpo { padding-inline: 14px; }
+  .grelha-quatro .cartao-linha { flex-wrap: wrap; column-gap: 8px; }
+}

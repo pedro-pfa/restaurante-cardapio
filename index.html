@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d4af37">
+  <meta name="description" content="Cardápio digital do restaurante Sabor Dourado, em Luanda.">
+  <title>Sabor Dourado | Bem-vindo</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-pagina="inicio">
+
+  <!-- O conteúdo do cabeçalho é criado em js/script.js -->
+  <header id="cabecalho" class="cabecalho"></header>
+
+  <main>
+    <!-- CAPA: coloca a tua foto em assets/capa.png -->
+    <section class="capa">
+      <img data-local="assets/capa.png"
+           data-placeholder="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=75"
+           alt="">
+      <div class="contentor capa-texto">
+        <p class="sobrelinha">Cardápio Digital</p>
+        <h1>Sabor Dourado</h1>
+        <p>Cozinha angolana com um toque de requinte. Escolhe o teu prato e pede diretamente pelo WhatsApp.</p>
+        <div class="capa-botoes">
+          <a class="botao botao-dourado" href="produtos.html">Ver o cardápio</a>
+          <a class="botao botao-contorno" href="contacto.html">Onde estamos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATALHOS PARA AS CATEGORIAS -->
+    <section class="seccao seccao-branca">
+      <div class="contentor">
+        <div class="titulo-seccao">
+          <h2>O que te apetece?</h2>
+        </div>
+        <nav class="categorias" aria-label="Categorias do cardápio">
+          <a class="categoria" href="produtos.html?categoria=Entradas">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/></svg>
+            Entradas
+          </a>
+          <a class="categoria" href="produtos.html?categoria=Pratos%20Principais">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18M3 3v5a3 3 0 0 0 6 0V3M19 21V3c-3 2-4 5-4 10h4"/></svg>
+            Pratos Principais
+          </a>
+          <a class="categoria" href="produtos.html?categoria=Sobremesas">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c2.300 2 4.700-2 7 0s4.700-2 7 0M12 12V8"/><circle cx="12" cy="5.500" r="1.500"/></svg>
+            Sobremesas
+          </a>
+          <a class="categoria" href="produtos.html?categoria=Bebidas">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-2 13H7L5 8ZM6 13h12M12 8l2-6h4"/></svg>
+            Bebidas
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- PRATOS EM DESTAQUE (destaque: true no js/data.js) -->
+    <section class="seccao">
+      <div class="contentor">
+        <div class="titulo-seccao">
+          <h2>Destaques da casa</h2>
+          <p>Os favoritos de quem nos visita.</p>
+        </div>
+        <div id="destaques" class="grelha grelha-quatro"></div>
+        <p class="centro">
+          <a class="botao botao-dourado" href="produtos.html">Ver cardápio completo</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="rodape" class="rodape"></footer>
+
+  <!-- A ordem importa: primeiro os dados, depois a lógica -->
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

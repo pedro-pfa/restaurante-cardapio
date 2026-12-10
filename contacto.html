@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d4af37">
+  <meta name="description" content="Telefone, e-mail, morada e horários do Sabor Dourado.">
+  <title>Contacto | Sabor Dourado</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-pagina="contacto">
+
+  <header id="cabecalho" class="cabecalho"></header>
+
+  <main class="seccao">
+    <div class="contentor">
+      <div class="titulo-seccao">
+        <h1>Contacto</h1>
+        <p>Reserva a tua mesa ou faz o teu pedido.</p>
+      </div>
+
+      <!-- Os valores vêm do CONFIG, no início de js/script.js -->
+      <div class="duas-colunas">
+        <div class="caixa">
+          <h2>Fala connosco</h2>
+          <ul class="info">
+            <li>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>
+              <div><strong>Telefone</strong><a id="info-telefone"></a></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <div><strong>E-mail</strong><a id="info-email"></a></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s-7-6.500-7-12a7 7 0 0 1 14 0c0 5.500-7 12-7 12Z"/><circle cx="12" cy="10" r="2.500"/></svg>
+              <div><strong>Morada</strong><span id="info-morada"></span></div>
+            </li>
+          </ul>
+          <a id="contacto-whatsapp" class="botao botao-dourado botao-largo" target="_blank" rel="noopener">
+            Conversar no WhatsApp
+          </a>
+        </div>
+
+        <div class="caixa">
+          <h2>Horário de funcionamento</h2>
+          <table class="horarios">
+            <tbody id="horarios"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="titulo-seccao" style="margin-top: 44px;">
+        <h2>Onde estamos</h2>
+      </div>
+      <iframe id="mapa" class="mapa" title="Localização do restaurante no Google Maps"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <p class="centro">
+        <a id="abrir-mapa" class="botao botao-dourado" target="_blank" rel="noopener">Abrir no Google Maps</a>
+      </p>
+    </div>
+  </main>
+
+  <footer id="rodape" class="rodape"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

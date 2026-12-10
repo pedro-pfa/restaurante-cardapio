@@ -1,0 +1,25 @@
+COLOCA AS TUAS FOTOS NESTA PASTA, COM ESTES NOMES EXATOS
+(tudo em minúsculas e terminado em .png)
+
+imagem1.png   -> Chamuças de Carne
+imagem2.png   -> Salada Tropical
+imagem3.png   -> Muamba de Galinha
+imagem4.png   -> Mufete
+imagem5.png   -> Calulu de Peixe
+imagem6.png   -> Bife à Casa
+imagem7.png   -> Mousse de Maracujá
+imagem8.png   -> Bolo de Chocolate
+imagem9.png   -> Sumo de Múcua
+imagem10.png  -> Limonada com Hortelã
+
+Opcionais:
+capa.png      -> fundo da página inicial
+sobre.png     -> foto da página "Sobre"
+
+DICAS
+- Formato recomendado: horizontal (4:3), cerca de 1200 x 900 pixels.
+- Tenta que cada foto tenha menos de 300 KB, para abrir depressa no telemóvel.
+- No Windows, ativa "Extensões de nome de ficheiro" no Explorador para
+  evitar nomes como imagem1.png.png
+- Mudar apenas o nome de uma foto .jpg para .png não a converte. Ou exportas
+  como PNG, ou alteras o caminho "imagemLocal" em js/data.js para .jpg
