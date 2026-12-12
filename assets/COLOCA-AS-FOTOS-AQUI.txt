@@ -1,20 +1,21 @@
 COLOCA AS TUAS FOTOS NESTA PASTA, COM ESTES NOMES EXATOS
 (tudo em minúsculas e terminado em .png)
 
-imagem1.png   -> Chamuças de Carne
-imagem2.png   -> Salada Tropical
-imagem3.png   -> Muamba de Galinha
-imagem4.png   -> Mufete
-imagem5.png   -> Calulu de Peixe
-imagem6.png   -> Bife à Casa
-imagem7.png   -> Mousse de Maracujá
-imagem8.png   -> Bolo de Chocolate
-imagem9.png   -> Sumo de Múcua
-imagem10.png  -> Limonada com Hortelã
+imagem1.png   -> Funge com Muamba de Coxa e Feijão de Óleo de Palma
+imagem2.png   -> Mufete de Peixe Carapau
+imagem3.png   -> Lombo Assado na Brasa
+imagem4.png   -> Churrasco com Arroz de Cenoura
+imagem5.png   -> Frango Panado
+imagem6.png   -> Peixe Assado na Brasa
+imagem7.png   -> Churrasco Assado na Brasa
+imagem8.png   -> Funge com Churrasco e Gimboa Refogada
+imagem9.png   -> Funge com Peixe Assado e Gimboa
+imagem10.png  -> Sumo Natural
+imagem11.png  -> Sumol (Garrafa)
 
-Opcionais:
-capa.png      -> fundo da página inicial
-sobre.png     -> foto da página "Sobre"
+Opcionais (mas recomendadas):
+capa.png      -> fundo da página inicial (a primeira imagem que o cliente vê)
+sobre.png     -> foto da página "Sobre" (se aplicável)
 
 DICAS
 - Formato recomendado: horizontal (4:3), cerca de 1200 x 900 pixels.
