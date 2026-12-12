@@ -17,7 +17,7 @@
    1. CONFIGURAÇÃO DO RESTAURANTE
    ============================================================= */
 const CONFIG = {
-  nome: "Restaurante da Rua da Missão",
+  nome: "MixZone Digital",
   slogan: "Comida caseira com qualidade a 100%",
 
   whatsapp: "244921065847", // Número para receber pedidos (sem + e sem espaços)
