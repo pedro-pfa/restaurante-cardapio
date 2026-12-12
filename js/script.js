@@ -170,4 +170,145 @@ function iniciarSlider() {
     // Calcula a largura do cartão (280px) + o espaço (24px gap)
     const cartaoLargura = window.innerWidth > 700 ? 344 : 304; 
     // Se chegar ao fim, volta para o início
-    if (index >= total - 1)
+    if (index >= total - 1) index = 0; 
+    else index++;
+
+    track.style.transform = `translateX(-${index * cartaoLargura}px)`;
+  }
+
+  // Muda de slide a cada 3.5 segundos
+  let autoPlay = setInterval(moverSlide, 3500);
+
+  // Controlo manual (botões)
+  document.querySelectorAll(".slider-btn").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      clearInterval(autoPlay); // Pausa o auto-play ao clicar
+      const direcao = Number(e.currentTarget.dataset.direcao);
+      const cartaoLargura = window.innerWidth > 700 ? 344 : 304;
+
+      index += direcao;
+      if (index < 0) index = total - 1;
+      if (index >= total) index = 0;
+
+      track.style.transform = `translateX(-${index * cartaoLargura}px)`;
+      
+      // Retoma o auto-play após 5 segundos de inatividade
+      setTimeout(() => { autoPlay = setInterval(moverSlide, 3500); }, 5000);
+    });
+  });
+}
+
+/* =============================================================
+   LÓGICA DE CADA PÁGINA
+   ============================================================= */
+function iniciarInicio() {
+  iniciarSlider(); // Chama a nova função do slider
+}
+
+function iniciarProdutos() {
+  const filtros = $("#filtros");
+  const grelha = $("#grelha-menu");
+  const contagem = $("#contagem");
+  const opcoes = ["Todos", ...CATEGORIAS];
+
+  filtros.innerHTML = opcoes.map((c) => `<button type="button" class="filtro" data-categoria="${c}">${c}</button>`).join("");
+
+  function filtrar(categoria) {
+    const lista = categoria === "Todos" ? MENU : MENU.filter((prato) => prato.categoria === categoria);
+    mostrarPratos(grelha, lista);
+    contagem.textContent = lista.length === 1 ? "1 opção" : `${lista.length} opções`;
+    filtros.querySelectorAll(".filtro").forEach((botao) => {
+      botao.setAttribute("aria-pressed", botao.dataset.categoria === categoria);
+    });
+  }
+
+  filtros.addEventListener("click", (evento) => {
+    const botao = evento.target.closest(".filtro");
+    if (!botao) return;
+    const categoria = botao.dataset.categoria;
+    filtrar(categoria);
+    const query = categoria === "Todos" ? "" : `?categoria=${encodeURIComponent(categoria)}`;
+    history.replaceState(null, "", location.pathname + query);
+  });
+
+  const pedida = new URLSearchParams(location.search).get("categoria");
+  filtrar(opcoes.includes(pedida) ? pedida : "Todos");
+}
+
+function iniciarDetalhe() {
+  const zona = $("#detalhe");
+  const id = Number(new URLSearchParams(location.search).get("id"));
+  const prato = MENU.find((p) => p.id === id);
+
+  if (!prato) {
+    zona.innerHTML = `<div class="vazio"><h1>Prato não encontrado</h1><p>Este prato já não está disponível ou o endereço está incorreto.</p><a class="botao botao-dourado" href="produtos.html">Ver o cardápio</a></div>`;
+    $("#seccao-relacionados").hidden = true;
+    return;
+  }
+
+  document.title = `${prato.nome} | ${CONFIG.nome}`;
+
+  zona.innerHTML = `
+    <a class="voltar" href="produtos.html">← Voltar ao cardápio</a>
+    <div class="detalhe-grelha">
+      <div class="detalhe-imagem">
+        <img data-local="${escapar(prato.imagemLocal)}" data-placeholder="${escapar(prato.imagemPlaceholder)}" alt="${escapar(prato.nome)}">
+      </div>
+      <div>
+        <span class="etiqueta">${escapar(prato.categoria)}</span>
+        <h1>${escapar(prato.nome)}</h1>
+        <p class="preco preco-grande">${formatarPreco(prato.preco)}</p>
+        <p>${escapar(prato.descricaoCompleta || prato.descricao)}</p>
+        <h2 class="subtitulo">Ingredientes</h2>
+        <ul class="ingredientes">
+          ${(prato.ingredientes || []).map((i) => `<li>${escapar(i)}</li>`).join("")}
+        </ul>
+        <p class="tempo">Tempo de preparação: <strong>${escapar(prato.tempo)}</strong></p>
+        ${botaoPedido(prato, "botao-largo")}
+      </div>
+    </div>`;
+  ativarImagens(zona);
+
+  const relacionados = MENU.filter((p) => p.categoria === prato.categoria && p.id !== prato.id).slice(0, 3);
+  if (relacionados.length) mostrarPratos($("#relacionados"), relacionados);
+  else $("#seccao-relacionados").hidden = true;
+}
+
+function iniciarContacto() {
+  const telefone = $("#info-telefone");
+  telefone.textContent = CONFIG.telefone;
+  telefone.href = `tel:${CONFIG.telefone.replace(/\s/g, "")}`;
+
+  const email = $("#info-email");
+  email.textContent = CONFIG.email;
+  email.href = `mailto:${CONFIG.email}`;
+
+  $("#info-morada").textContent = CONFIG.morada;
+
+  const hoje = (new Date().getDay() + 6) % 7;
+  $("#horarios").innerHTML = CONFIG.horarios.map((h, indice) => `
+      <tr class="${indice === hoje ? "hoje" : ""}">
+        <th scope="row">${h.dia}${indice === hoje ? " (hoje)" : ""}</th>
+        <td>${h.horas}</td>
+      </tr>`).join("");
+
+  const destino = encodeURIComponent(CONFIG.mapaPesquisa);
+  $("#mapa").src = `https://www.google.com/maps?q=${destino}&output=embed`;
+  $("#abrir-mapa").href = `https://www.google.com/maps/search/?api=1&query=${destino}`;
+  $("#contacto-whatsapp").href = linkWhatsApp("Olá, gostaria de obter informações.");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  montarCabecalho();
+  montarRodape();
+  montarBotaoFlutuante();
+  ativarImagens();
+
+  const paginas = {
+    inicio: iniciarInicio,
+    produtos: iniciarProdutos,
+    detalhe: iniciarDetalhe,
+    contacto: iniciarContacto
+  };
+  paginas[document.body.dataset.pagina]?.();
+});
