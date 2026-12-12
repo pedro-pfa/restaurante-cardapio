@@ -19,7 +19,6 @@
   <main>
     <!-- CAPA -->
     <section class="capa">
-      <!-- Aviso elegante -->
       <div class="aviso-topo">
         <span>Pedidos para o almoço até às 11h00</span>
       </div>
@@ -38,49 +37,27 @@
       </div>
     </section>
 
-    <!-- ATALHOS PARA AS CATEGORIAS -->
+    <!-- SLIDE DE DESTAQUES (Gerado via JS) -->
     <section class="seccao seccao-branca">
       <div class="contentor">
         <div class="titulo-seccao animar-subir">
-          <h2>O que te apetece?</h2>
+          <h2>Destaques da casa</h2>
+          <p>Uma amostra do que temos para hoje.</p>
+        </div>
+
+        <div class="slider-wrapper animar-subir">
+          <div id="slider-destaques" class="slider-track">
+            <!-- Os cartões do slide são inseridos aqui pelo JavaScript -->
+          </div>
+          <!-- Botões  controlar o slide -->
+          <div class="slider-controles">
+            <button type="button" class="slider-btn" aria-label="Anterior" data-direcao="-1">←</button>
+            <button type="button" class="slider-btn" aria-label="Próximo" data-direcao="1">→</button>
+          </div>
         </div>
         
-        <nav class="categorias animar-subir" aria-label="Categorias do cardápio">
-          <!-- Categoria: Pratos Principais -->
-          <a class="categoria" href="produtos.html?categoria=Pratos%20Principais">
-            <img data-local="assets/cat-pratos.png"
-                 data-placeholder="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=75"
-                 alt="Pratos Principais" loading="lazy">
-            <div class="categoria-conteudo">
-              <h3>Pratos Principais</h3>
-              <span>Ver opções →</span>
-            </div>
-          </a>
-
-          <!-- Categoria: Bebidas -->
-          <a class="categoria" href="produtos.html?categoria=Bebidas">
-            <img data-local="assets/cat-bebidas.png"
-                 data-placeholder="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=75"
-                 alt="Bebidas" loading="lazy">
-            <div class="categoria-conteudo">
-              <h3>Bebidas aa</h3>
-              <span>Ver opções →</span>
-            </div>
-          </a>
-        </nav>
-      </div>
-    </section>
-
-    <!-- PRATOS EM DESTAQUE -->
-    <section class="seccao">
-      <div class="contentor">
-        <div class="titulo-seccao animar-subir">
-          <h2>Destaques da casa</h2>
-          <p>Os favoritos de quem nos visita.</p>
-        </div>
-        <div id="destaques" class="grelha grelha-quatro"></div>
-        <p class="centro animar-subir">
-          <a class="botao botao-dourado" href="produtos.html">Ver cardápio completo</a>
+        <p class="centro animar-subir" style="margin-top: 30px;">
+          <a class="botao botao-dourado" href="produtos.html">Ver o cardápio completo</a>
         </p>
       </div>
     </section>
