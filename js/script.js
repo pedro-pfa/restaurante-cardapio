@@ -17,31 +17,27 @@
    1. CONFIGURAÇÃO DO RESTAURANTE
    ============================================================= */
 const CONFIG = {
-  nome: "Sabor Dourado",
-  slogan: "Cozinha angolana com um toque de requinte",
+  nome: "Restaurante da Rua da Missão",
+  slogan: "Comida caseira com qualidade a 100%",
 
-  // Número do WhatsApp: código do país + número, SEM "+" e SEM espaços
-  whatsapp: "244900000000",
+  whatsapp: "244921065847", // Número para receber pedidos (sem + e sem espaços)
 
-  telefone: "+244 900 000 000",
-  email: "contacto@exemplo.com",
-  morada: "Rua de Exemplo, n.º 123, Luanda, Angola",
+  telefone: "+244 921 065 847 / +244 943 628 691",
+  email: "mixzonedigital@gmail.com", 
+  morada: "Rua da Missão, ao lado do Hotel Tivoli e da Universidade Metodista, Ingombotas, Luanda, Angola",
 
-  // Texto que o Google Maps vai procurar (morada ou nome do local)
-  mapaPesquisa: "Marginal de Luanda, Angola",
+  mapaPesquisa: "Hotel Tivoli, Ingombotas, Luanda, Angola",
 
-  // A ordem tem de começar na Segunda e acabar no Domingo
   horarios: [
-    { dia: "Segunda-feira", horas: "11:00 – 22:00" },
-    { dia: "Terça-feira",   horas: "11:00 – 22:00" },
-    { dia: "Quarta-feira",  horas: "11:00 – 22:00" },
-    { dia: "Quinta-feira",  horas: "11:00 – 22:00" },
-    { dia: "Sexta-feira",   horas: "11:00 – 00:00" },
-    { dia: "Sábado",        horas: "11:00 – 00:00" },
-    { dia: "Domingo",       horas: "12:00 – 18:00" }
+    { dia: "Segunda-feira", horas: "08:00 – 22:00" },
+    { dia: "Terça-feira",   horas: "08:00 – 22:00" },
+    { dia: "Quarta-feira",  horas: "08:00 – 22:00" },
+    { dia: "Quinta-feira",  horas: "08:00 – 22:00" },
+    { dia: "Sexta-feira",   horas: "08:00 – 22:00" },
+    { dia: "Sábado",        horas: "08:00 – 22:00" },
+    { dia: "Domingo",       horas: "08:00 – 18:00" }
   ]
 };
-
 
 /* =============================================================
    2. ÍCONES (SVG) – herdam a cor do texto (currentColor)
