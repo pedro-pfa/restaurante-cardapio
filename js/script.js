@@ -3,7 +3,7 @@
    ============================================================= */
 
 const CONFIG = {
-  nome: "Restaurante da Rua da Missão",
+  nome: "MixZone Digital",
   slogan: "Comida caseira com qualidade a 100%",
   whatsapp: "244921065847",
   telefone: "+244 921 065 847 / +244 943 628 691",
