@@ -3,7 +3,7 @@
    ============================================================= */
 
 const CONFIG = {
-  nome: "MixZone Digital",
+  nome: "Temperos do Agostinho",
   slogan: "Comida caseira com qualidade a 100%",
   whatsapp: "244921065847",
   telefone: "+244 921 065 847 / +244 943 628 691",
